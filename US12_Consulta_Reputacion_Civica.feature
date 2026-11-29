@@ -3,16 +3,24 @@ Feature: Consulta de nivel de reputación cívica vecinal
   Quiero visualizar en mi perfil mi puntaje de reputación cívica acumulado por emitir reportes verídicos
   Para que mis denuncias mantengan credibilidad en la plataforma
 
-  Scenario: El ciudadano consulta su puntaje de reputación cívica incrementado tras un reporte válido
-    Given que el ciudadano cuenta con un reporte verificado que ha pasado al estado "En Evaluación"
+  Scenario Outline: El ciudadano consulta su puntaje tras un reporte válido
+    Given que el ciudadano cuenta con un reporte verificado de <tipo_reporte> que ha pasado al estado "En Evaluación"
     When el ciudadano ingresa a la sección "Mi Perfil Cívico" de la aplicación
-    Then el sistema muestra el puntaje actual de reputación cívica sumando los puntos obtenidos
+    Then el sistema muestra el puntaje actual de reputación cívica, que <resultado>
     And el sistema muestra la insignia de confiabilidad activa de su cuenta
 
-  Scenario: El sistema descuenta puntos de reputación ante intentos reiterados de reportes falsos
-    Given que una cuenta ciudadana acumula tres rechazos consecutivos por fotografías falsas o spam
-    When el sistema actualiza el cálculo de reputación cívica del usuario
-    Then la plataforma reduce el puntaje de reputación de la cuenta
-    And la aplicación muestra una advertencia de suspensión temporal en caso de reincidencia
+    Examples:
+      | tipo_reporte | resultado                                              |
+      | bache        | incluye los puntos obtenidos por el reporte válido    |
+      | luminaria    | incluye los puntos obtenidos por el reporte válido    |
 
-    
+  Scenario Outline: El sistema reduce la reputación ante rechazos reiterados
+    Given que una cuenta ciudadana acumula <rechazos>
+    When el sistema actualiza el cálculo de reputación cívica del usuario
+    Then la plataforma <variacion>
+    And la aplicación muestra <indicador>
+
+    Examples:
+      | rechazos                                         | variacion                                                        | indicador                                                       |
+      | tres rechazos consecutivos por fotografías falsas | reduce el puntaje de reputación respecto al puntaje anterior | una advertencia de suspensión temporal en caso de reincidencia |
+      | tres rechazos consecutivos por spam               | reduce el puntaje de reputación respecto al puntaje anterior | una advertencia de suspensión temporal en caso de reincidencia |
