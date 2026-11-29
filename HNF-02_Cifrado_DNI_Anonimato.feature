@@ -17,4 +17,11 @@ Feature: Cifrado de identidad DNI y anonimato público del vecino
     Then el sistema transmite la solicitud hacia el servicio RENIEC mediante el protocolo seguro TLS 1.3
     And el sistema almacena el identificador del documento de forma enmascarada en la base de datos
 
+Ejemplos:
+    | contexto                                                     | accion                                            | proteccion                                      | resultado                                     |
+    | Ticket de bache emitido por vecino con DNI                   | Otro usuario abre el ticket en el mapa            | Solo código, foto, severidad y estado visibles  | Nombre completo y DNI ocultos                 |
+    | Ticket de luminaria emitido por vecino con DNI               | Otro usuario abre el ticket en el mapa            | Solo código, foto, severidad y estado visibles  | Nombre completo y DNI ocultos                 |
+    | Registro inicial, privacidad aceptada, DNI ficticio 11111111 | Ingresar los 8 dígitos y pulsar Validar identidad | Solicitud hacia RENIEC cifrada mediante TLS 1.3 | Identificador enmascarado en la base de datos |
+    | Registro inicial, privacidad aceptada, DNI ficticio 22222222 | Ingresar los 8 dígitos y pulsar Validar identidad | Solicitud hacia RENIEC cifrada mediante TLS 1.3 | Identificador enmascarado en la base de datos |
+
     
