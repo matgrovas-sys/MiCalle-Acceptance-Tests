@@ -17,4 +17,12 @@ Feature: Compatibilidad Android/iOS y envío de reporte en máximo tres toques
     Then la aplicación ajusta automáticamente la distribución de botones al tamaño de la pantalla del dispositivo
     And la aplicación muestra textos de alto contraste legibles para usuarios adultos de hasta 65 años
 
+Ejemplos:
+    | sistema | edad | toques |
+    | Android | 18   | 3      |
+    | iOS     | 18   | 3      |
+    | Android | 65   | 3      |
+    | iOS     | 65   | 3      |
+
+
     
