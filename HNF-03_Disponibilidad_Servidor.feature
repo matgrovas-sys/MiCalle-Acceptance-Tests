@@ -16,4 +16,12 @@ Feature: Disponibilidad continua 24/7 con SLA del 99.5% para emergencias
     Then el balanceador de carga asigna instancias adicionales de procesamiento de manera automática
     And el sistema mantiene el tiempo de respuesta de los servicios por debajo de 3 segundos sin caídas
 
+Ejemplos:
+    | sla  | contexto                                              | evento                                                 | resultado                                                                      |
+    | 99.5 | Servicio disponible a las 22:00                       | Abrir reporte de luminaria apagada                     | Habilitar cámara, GPS e IA y registrar ticket sin interrupciones               |
+    | 99.5 | Servicio disponible a las 03:00                       | Abrir reporte de luminaria apagada                     | Habilitar cámara, GPS e IA y registrar ticket sin interrupciones               |
+    | 99.5 | Reportes simultáneos de baches durante lluvias        | Superar el umbral configurado de peticiones por minuto | Asignar instancias automáticamente y mantener respuesta menor a 3 s sin caídas |
+    | 99.5 | Reportes simultáneos de fugas de agua durante lluvias | Superar el umbral configurado de peticiones por minuto | Asignar instancias automáticamente y mantener respuesta menor a 3 s sin caídas |
+
+
     
