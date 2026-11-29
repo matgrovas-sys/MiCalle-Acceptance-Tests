@@ -16,5 +16,9 @@ Feature: Guardado temporal de borrador sin conexión
     Then la aplicación transmite automáticamente el reporte hacia el servidor de MiCalle
     And la aplicación notifica al ciudadano el código único de ticket generado
 
-
-    
+Ejemplos:
+    | categoria    | condicion                | evento                | resultado                                                                                                                |
+    | Bache        | Formulario sin internet  | Pulsar Enviar reporte | Guardar foto, GPS y categoría localmente; mostrar Sin conexión: tu reporte se enviará automáticamente al recuperar señal |
+    | Luminaria    | Formulario sin internet  | Pulsar Enviar reporte | Guardar foto, GPS y categoría localmente; mostrar Sin conexión: tu reporte se enviará automáticamente al recuperar señal |
+    | Bache        | Borrador local pendiente | Recuperar conexión    | Enviar automáticamente al servidor y notificar el código único                                                           |
+    | Fuga de agua | Borrador local pendiente | Recuperar conexión    | Enviar automáticamente al servidor y notificar el código único                                                           |
