@@ -17,4 +17,13 @@ Feature: Procesamiento y registro de reporte ciudadano en menos de 60 segundos
     Then la aplicación reduce automáticamente el tamaño del archivo de imagen conservando su nitidez visual
     And el sistema registra la incidencia completa en menos de 60 segundos
 
+Ejemplos:
+    | peso_mb | ia_s | total_s | imagen                                                 |
+    | 2.5     | 5    | 60      | Sin condición adicional de compresión por este tamaño  |
+    | 5.0     | 5    | 60      | Sin condición adicional de compresión por este tamaño  |
+    | 5.1     | 5    | 60      | Reducir automáticamente el peso y conservar la nitidez |
+    | 6.4     | 5    | 60      | Reducir automáticamente el peso y conservar la nitidez |
+    | 10.0    | 5    | 60      | Reducir automáticamente el peso y conservar la nitidez |
+
+
     
