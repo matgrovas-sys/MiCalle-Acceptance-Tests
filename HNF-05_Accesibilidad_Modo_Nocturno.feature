@@ -15,4 +15,9 @@ Feature: Accesibilidad visual con modo nocturno y textos legibles en español
     Then la interfaz muestra todas las instrucciones en idioma español con un tamaño mínimo de 16 píxeles
     And cada botón de acción incluye un ícono visual junto a su texto descriptivo
 
-    
+Ejemplos:
+    | edad | pantalla               | idioma  | min_px |
+    | 29   | Nuevo reporte          | Español | 16     |
+    | 48   | Resumen del reporte    | Español | 16     |
+    | 65   | Captura de incidencias | Español | 16     |
+    | 65   | Mi Perfil Cívico       | Español | 16     |
