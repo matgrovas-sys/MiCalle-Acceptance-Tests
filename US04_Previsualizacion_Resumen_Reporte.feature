@@ -14,4 +14,10 @@ Feature: Previsualización del resumen antes del envío
     When la vecina pulsa el botón "Editar datos"
     Then la aplicación retorna al formulario de edición conservando la foto y los campos ya ingresados
 
-    
+Ejemplos:
+    | categoria    | pantalla            | boton           | resultado                                                            |
+    | Bache        | Formulario          | Revisar reporte | Mostrar foto, mapa, categoría y severidad; habilitar Confirmar envío |
+    | Luminaria    | Formulario          | Revisar reporte | Mostrar foto, mapa, categoría y severidad; habilitar Confirmar envío |
+    | Bache        | Resumen del reporte | Editar datos    | Volver al formulario conservando la foto y todos los campos          |
+    | Fuga de agua | Resumen del reporte | Editar datos    | Volver al formulario conservando la foto y todos los campos      
+        |
