@@ -15,4 +15,12 @@ Feature: Redacción de descripción breve del desperfecto
     Then la aplicación bloquea la digitación de caracteres adicionales en el campo
     And la aplicación muestra el indicador "200/200 caracteres completados"
 
+Ejemplos:
+    | iniciales | nuevos | guardados | restantes | control                                                      |
+    | 0         | 58     | 58        | 142       | Guardar texto y actualizar contador                          |
+    | 0         | 199    | 199       | 1         | Guardar texto y actualizar contador                          |
+    | 0         | 200    | 200       | 0         | Mostrar 200/200 caracteres completados                       |
+    | 200       | 1      | 200       | 0         | Bloquear digitación y mostrar 200/200 caracteres completados |
+    | 200       | 10     | 200       | 0         | Bloquear digitación y mostrar 200/200 caracteres completados |
+
     

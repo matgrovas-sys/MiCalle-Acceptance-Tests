@@ -17,4 +17,13 @@ Feature: Captura fotográfica desde cámara integrada
     Then la aplicación descarta la imagen anterior del formulario temporal
     And la aplicación activa nuevamente el visor de la cámara integrada
 
+Ejemplos:
+    | estado               | averia         | accion                | resultado                                 |
+    | Visor activo         | Bache          | Tomar foto y capturar | Adjuntar foto y mostrar miniatura         |
+    | Visor activo         | Luminaria      | Tomar foto y capturar | Adjuntar foto y mostrar miniatura         |
+    | Visor activo         | Buzón sin tapa | Tomar foto y capturar | Adjuntar foto y mostrar miniatura         |
+    | Vista previa de foto | Bache          | Volver a tomar foto   | Descartar foto anterior y reactivar visor |
+    | Vista previa de foto | Luminaria      | Volver a tomar foto   | Descartar foto anterior y reactivar visor |
+
+
     
