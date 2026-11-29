@@ -15,5 +15,9 @@ Feature: Generación de código único de confirmación
     Then la aplicación copia el identificador alfanumérico en el portapapeles del teléfono
     And la aplicación muestra el mensaje "Código copiado exitosamente"
 
-
-    
+Ejemplos:
+    | condicion                                   | boton           | resultado                                  | detalle                                                 |
+    | Reporte validado de bache por confirmar     | Confirmar envío | Registrar incidencia y emitir código único | Estado Registrado; comprobante con código, fecha y hora |
+    | Reporte validado de luminaria por confirmar | Confirmar envío | Registrar incidencia y emitir código único | Estado Registrado; comprobante con código, fecha y hora |
+    | Comprobante de prueba MC-PRUEBA-001 visible | Copiar código   | Copiar MC-PRUEBA-001 al portapapeles       | Código copiado exitosamente                             |
+    | Comprobante de prueba MC-PRUEBA-002 visible | Copiar código   | Copiar MC-PRUEBA-002 al portapapeles       | Código copiado exitosamente                             |
